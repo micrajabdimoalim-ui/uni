@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MICRAJ AI | University Query Management Portal</title>
+<style>
+:root{--blue:#123f9b;--blue2:#155eef;--light:#f4f7fb;--text:#182235;--muted:#6b7485;--green:#198754;--red:#dc3545;--orange:#f59f00;--purple:#6f42c1;--border:#dfe5ee}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{height:68px;background:var(--blue);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:50;box-shadow:0 3px 14px #0002}
+.brand{font-weight:900;font-size:21px}.brand small{font-weight:400;opacity:.75;margin-left:6px}
+.topnav button{border:0;border-radius:9px;padding:9px 14px;margin-left:7px;font-weight:700}.white{background:#fff;color:var(--blue)}.navdark{background:#0b2d70;color:#fff}
+main{width:min(1250px,94%);margin:28px auto}.hero{background:linear-gradient(135deg,#e9f1ff,#fff);border:1px solid #d6e3ff;border-radius:24px;padding:40px;margin-bottom:22px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.03;margin:12px 0}.hero p{max-width:850px;color:#566173;font-size:18px;line-height:1.6}
+.badge{display:inline-block;background:var(--blue2);color:#fff;border-radius:30px;padding:6px 11px;font-size:11px;font-weight:800}.card{background:#fff;border-radius:17px;padding:22px;box-shadow:0 6px 24px #1a274010;margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-weight:750;margin:8px 0 6px}.field.full{grid-column:1/-1}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text)}textarea{min-height:125px;resize:vertical}
+.btn{border:0;border-radius:9px;padding:11px 16px;background:var(--blue2);color:#fff;font-weight:800}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.orange{background:var(--orange);color:#241600}.btn.gray{background:#edf2fa;color:var(--blue)}.btn.sm{padding:7px 10px;font-size:12px}
+.notice{background:#eef5ff;border:1px solid #cfe0ff;border-radius:10px;padding:12px;margin-top:12px}.success{background:#d1e7dd;color:#0f5132;padding:13px;border-radius:10px}.warning{background:#fff3cd;color:#664d03;padding:13px;border-radius:10px}.danger{background:#f8d7da;color:#842029;padding:13px;border-radius:10px}
+.muted{color:var(--muted)}.login{width:min(450px,100%);margin:80px auto}.login h1{font-size:32px}.login-tabs{display:flex;gap:6px;margin-bottom:18px}.login-tabs button{flex:1;border:0;padding:12px;border-radius:9px;background:#edf2fa;font-weight:800}.login-tabs button.active{background:var(--blue);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:20px}.stat{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px #1a27400d}.stat small{color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:5px}
+.office-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.office-card{background:#fff;border-radius:14px;padding:17px;border-left:5px solid var(--blue2)}.office-card .big{font-size:26px;font-weight:900}.office-card p{margin:4px 0;color:var(--muted);font-size:13px}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:11px;border-bottom:1px solid #e9edf3;text-align:left;font-size:13px;vertical-align:top}th{background:#f8faff}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}.open{background:#e9f1ff;color:#155eef}.progress{background:#fff3cd;color:#664d03}.solved{background:#d1e7dd;color:#0f5132}.notsolved{background:#f8d7da;color:#842029}.delayed{background:#fce8cf;color:#8a4b08}.escalated{background:#e2d9f3;color:#4c2a85}.closed{background:#e2e3e5;color:#343a40}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}.tabs button{border:0;background:#edf2fa;color:var(--blue);padding:9px 12px;border-radius:8px;font-weight:700}.tabs button.active{background:var(--blue);color:#fff}
+.timeline{border-left:3px solid #d8e4fa;margin:15px 0 15px 8px;padding-left:18px}.event{margin-bottom:16px}.event b{display:block}.event small{color:var(--muted)}
+.message{background:#f7f9fc;border-radius:11px;padding:12px;margin:8px 0}.message.system{border-left:4px solid var(--orange)}.message.office{border-left:4px solid var(--blue2)}
+footer{text-align:center;color:#7b8492;padding:35px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(3,1fr)}.office-grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:650px){.fields{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.office-grid{grid-template-columns:1fr}header{height:auto;padding:13px 4%;gap:10px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">MICRAJ AI <small>University Query Management Portal</small></div>
+  <div class="topnav">
+    <button class="white" onclick="showStudentHome()">Student</button>
+    <button class="navdark" onclick="showAdmin()">Admin</button>
+  </div>
+</header>
+
+<main>
+<!-- STUDENT LOGIN -->
+<section id="studentLogin">
+  <div class="card login">
+    <span class="badge">STUDENT ACCOUNT</span>
+    <h1>Student Login</h1>
+    <p class="muted">Use your registration number and student password to access your queries and messages.</p>
+    <div class="field"><label>Registration Number</label><input id="loginReg" placeholder="e.g. CIS-0-3038-2/2025"></div>
+    <div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="Student password"></div>
+    <button class="btn" style="width:100%;margin-top:15px" onclick="studentLogin()">Login</button>
+    <button class="btn gray" style="width:100%;margin-top:8px" onclick="showStudentRegister()">Create Student Account</button>
+    <div class="notice"><b>Demo student:</b> CIS-001 / password: student123</div>
+  </div>
+</section>
+
+<!-- STUDENT REGISTER -->
+<section id="studentRegister" class="hidden">
+  <div class="card login" style="max-width:650px">
+    <span class="badge">CREATE STUDENT ACCOUNT</span>
+    <h1>Student Registration</h1>
+    <div class="fields">
+      <div class="field"><label>Registration No. *</label><input id="rReg"></div>
+      <div class="field"><label>Full Name *</label><input id="rName"></div>
+      <div class="field"><label>Department *</label><input id="rDept"></div>
+      <div class="field"><label>Email *</label><input id="rEmail" type="email"></div>
+      <div class="field"><label>Program *</label><input id="rProgram"></div>
+      <div class="field"><label>Year of Study *</label><select id="rYear"><option>First Year</option><option>Second Year</option><option>Third Year</option><option>Fourth Year</option></select></div>
+      <div class="field full"><label>Password *</label><input id="rPassword" type="password"></div>
+    </div>
+    <button class="btn" onclick="registerStudent()" style="margin-top:14px">Create Account</button>
+    <button class="btn gray" onclick="showStudentLogin()">Back</button>
+  </div>
+</section>
+
+<!-- STUDENT PORTAL -->
+<section id="studentPortal" class="hidden">
+  <div class="hero">
+    <span class="badge">STUDENT PORTAL</span>
+    <h1>Hello, <span id="studentGreeting"></span>.</h1>
+    <p>Submit one query and MICRAJ AI will route it through <b>COD → Secretary → Dean → DVC</b>. Each office has a 2-day response period. If the problem is not solved, the system notifies you and sends it to the next office.</p>
+    <button class="btn gray" onclick="logout()" style="margin-top:8px">Logout</button>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <h2>My Student Information</h2>
+        <div id="studentInfo"></div>
+      </div>
+      <div class="card">
+        <h2>Submit New Query</h2>
+        <p class="muted">Your registered information is automatically attached to the query.</p>
+        <div class="field"><label>Subject *</label><input id="qSubject" placeholder="What is the problem?"></div>
+        <div class="field"><label>Problem *</label><textarea id="qMessage" placeholder="Explain the problem clearly..."></textarea></div>
+        <div id="qClassification" class="notice hidden"></div>
+        <button class="btn" onclick="submitQuery()" style="margin-top:13px">Submit Query</button>
+      </div>
+      <div class="card">
+        <h2>My Queries & Messages</h2>
+        <div id="myQueries"></div>
+      </div>
+    </div>
+    <aside>
+      <div class="card">
+        <h3>How the system works</h3>
+        <div class="timeline">
+          <div class="event"><b>1. Submit</b><small>Student sends a query.</small></div>
+          <div class="event"><b>2. AI Classifies</b><small>System identifies the category.</small></div>
+          <div class="event"><b>3. COD</b><small>First university level.</small></div>
+          <div class="event"><b>4. Secretary</b><small>Automatic escalation after 2 days.</small></div>
+          <div class="event"><b>5. Dean</b><small>Next level if unresolved.</small></div>
+          <div class="event"><b>6. DVC</b><small>Final escalation level.</small></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Notifications</h3>
+        <div id="studentNotifications"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" class="hidden">
+  <div class="card login">
+    <span class="badge">ADMIN ACCOUNT</span>
+    <h1>Admin Login</h1>
+    <p class="muted">Administration controls COD, Secretary, Dean and DVC query routing and performance.</p>
+    <div class="field"><label>Username</label><input id="aUser" value="admin"></div>
+    <div class="field"><label>Password</label><input id="aPass" type="password" value="admin123"></div>
+    <button class="btn" style="width:100%;margin-top:15px" onclick="adminLogin()">Login</button>
+    <div class="notice"><b>Demo admin:</b> admin / admin123</div>
+  </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminPortal" class="hidden">
+  <div class="hero" style="padding:30px">
+    <span class="badge">ADMIN ACCOUNT</span>
+    <h1 style="font-size:43px">University Query Control Centre</h1>
+    <p>Monitor all student queries, office performance, two-day delays, escalations, solved cases and unsolved cases.</p>
+    <button class="btn gray" onclick="logout()">Logout</button>
+    <button class="btn orange" onclick="simulateTwoDays()">Demo: Simulate 2 Days</button>
+    <button class="btn" onclick="runEscalations()">Check 2-Day Escalations</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><small>Total Queries</small><strong id="stTotal">0</strong></div>
+    <div class="stat"><small>Solved</small><strong id="stSolved">0</strong></div>
+    <div class="stat"><small>Not Solved</small><strong id="stNot">0</strong></div>
+    <div class="stat"><small>Delayed</small><strong id="stDelay">0</strong></div>
+    <div class="stat"><small>Escalated</small><strong id="stEsc">0</strong></div>
+    <div class="stat"><small>Open</small><strong id="stOpen">0</strong></div>
+  </div>
+
+  <div class="card">
+    <h2>Office Performance</h2>
+    <p class="muted">This shows how many problems each level received, solved, did not solve, were delayed and escalated.</p>
+    <div class="tablewrap"><table><thead><tr><th>Office</th><th>Received</th><th>Solved</th><th>Not Solved</th><th>Delayed</th><th>Escalated</th><th>Resolution %</th></tr></thead><tbody id="officePerformance"></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Query Categories</h2>
+    <div id="categoryPerformance"></div>
+  </div>
+
+  <div class="card">
+    <h2>All Student Queries</h2>
+    <div class="tabs" id="filterTabs">
+      <button onclick="setFilter('All')" class="active">All</button>
+      <button onclick="setFilter('Open')">Open</button>
+      <button onclick="setFilter('Solved')">Solved</button>
+      <button onclick="setFilter('Not Solved')">Not Solved</button>
+      <button onclick="setFilter('Delayed')">Delayed</button>
+      <button onclick="setFilter('Escalated')">Escalated</button>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>Ticket</th><th>Student</th><th>Problem</th><th>Category</th><th>Current Office</th><th>Deadline</th><th>Status</th><th></th></tr></thead><tbody id="adminTable"></tbody></table></div>
+  </div>
+
+  <div id="manageBox" class="card hidden"></div>
+</section>
+</main>
+<footer>MICRAJ AI University Student Query Management Portal</footer>
+
+<script>
+const KEY="MICRAJ_EXACT_PORTAL_V1";
+const LEVELS=["COD","Secretary","Dean","DVC"];
+const LEVEL_NAME={COD:"Chief of Department (COD)",Secretary:"Secretary",Dean:"Dean",DVC:"Deputy Vice Chancellor (DVC)"};
+const NEXT={COD:"Secretary",Secretary:"Dean",Dean:"DVC",DVC:null};
+const CAT_LEVEL={Academic:"COD",Registration:"COD",Department:"COD",Complaint:"COD",Finance:"Secretary",Admissions:"Secretary","Student Affairs":"Secretary",Library:"Secretary",ICT:"Secretary",General:"COD"};
+const WORDS={
+Academic:["mark","marks","grade","grades","exam","examination","result","results","course","unit","units","assignment","lecturer","academic","transcript","graduation"],
+Registration:["registration","register","course registration","unit registration","enrol","enrollment"],
+Department:["department","programme","program","course change"],
+Complaint:["complaint","complain","appeal","unfair","misconduct","harassment"],
+Finance:["fee","fees","payment","paid","balance","refund","finance","clearance","invoice","receipt","tuition"],
+Admissions:["admission","application","acceptance","joining","intake","transfer","admitted"],
+"Student Affairs":["student id","student card","id card","welfare","discipline","counselling","counseling","hostel","accommodation","room"],
+Library:["library","book","books","borrow","borrowing","fine","fines","journal","database","ebook"],
+ICT:["password","portal","login","log in","wifi","wi-fi","internet","email","account","technical","lms","moodle"]
+};
+let currentUser=null,currentFilter="All";
+
+function db(){return JSON.parse(localStorage.getItem(KEY)||'{"students":[],"tickets":[]}')}
+function save(d){localStorage.setItem(KEY,JSON.stringify(d))}
+function seed(){
+ let d=db();
+ if(!d.students.length)d.students.push({reg:"CIS-001",name:"Demo Student",department:"Computer Information Systems",email:"student@example.com",program:"BSc Computer Information Systems",year:"Third Year",password:"student123"});
+ save(d);
+}
+seed();
+
+function hideAll(){["studentLogin","studentRegister","studentPortal","adminLogin","adminPortal"].forEach(id=>document.getElementById(id).classList.add("hidden"))}
+function showStudentLogin(){hideAll();document.getElementById("studentLogin").classList.remove("hidden")}
+function showStudentRegister(){hideAll();document.getElementById("studentRegister").classList.remove("hidden")}
+function showStudentHome(){logout();showStudentLogin()}
+function showAdmin(){logout();hideAll();document.getElementById("adminLogin").classList.remove("hidden")}
+function logout(){currentUser=null;showStudentLogin()}
+function registerStudent(){
+ let d=db(),reg=rReg.value.trim();
+ if(!reg||!rName.value.trim()||!rDept.value.trim()||!rEmail.value.trim()||!rProgram.value.trim()||!rPassword.value){alert("Complete all required fields.");return}
+ if(d.students.some(s=>s.reg===reg)){alert("That registration number already has an account.");return}
+ d.students.push({reg,name:rName.value.trim(),department:rDept.value.trim(),email:rEmail.value.trim(),program:rProgram.value.trim(),year:rYear.value,password:rPassword.value});
+ save(d);alert("Student account created. You can now log in.");showStudentLogin();loginReg.value=reg;loginPass.value="";
+}
+function studentLogin(){
+ let d=db(),s=d.students.find(x=>x.reg===loginReg.value.trim()&&x.password===loginPass.value);
+ if(!s){alert("Incorrect registration number or password.");return}
+ currentUser=s;openStudent();
+}
+function openStudent(){
+ hideAll();document.getElementById("studentPortal").classList.remove("hidden");
+ studentGreeting.textContent=currentUser.name;
+ studentInfo.innerHTML=`<div class="fields">
+ <div><b>Registration No.</b><br>${currentUser.reg}</div><div><b>Name</b><br>${currentUser.name}</div>
+ <div><b>Department</b><br>${currentUser.department}</div><div><b>Email</b><br>${currentUser.email}</div>
+ <div><b>Program</b><br>${currentUser.program}</div><div><b>Year of Study</b><br>${currentUser.year}</div></div>`;
+ renderStudent();
+}
+function classify(text){
+ let t=text.toLowerCase(),score={};Object.keys(WORDS).forEach(c=>score[c]=WORDS[c].filter(w=>t.includes(w)).length);
+ let best=Object.keys(score).sort((a,b)=>score[b]-score[a])[0],n=score[best]||0;
+ if(!n)return{category:"General",level:"COD",confidence:45};
+ return{category:best,level:CAT_LEVEL[best]||"COD",confidence:Math.min(98,55+n*10+Math.min(5,t.split(/\s+/).length))};
+}
+qMessage.addEventListener("input",()=>{
+ let x=classify(qSubject.value+" "+qMessage.value),el=qClassification;el.classList.remove("hidden");
+ el.innerHTML=`<b>AI classification:</b> ${x.category} → ${LEVEL_NAME[x.level]} (${x.confidence}% confidence).`;
+});
+function submitQuery(){
+ if(!qSubject.value.trim()||!qMessage.value.trim()){alert("Enter the subject and problem.");return}
+ let d=db(),now=new Date(),c=classify(qSubject.value+" "+qMessage.value),id=d.tickets.length+1;
+ let t={id,ticket:"MICRAJ-"+now.getFullYear()+"-"+String(id).padStart(5,"0"),reg:currentUser.reg,subject:qSubject.value.trim(),message:qMessage.value.trim(),category:c.category,level:c.level,priority:/urgent|emergency|fraud|hacked|security/i.test(qMessage.value)?"High":"Normal",created:now.toISOString(),deadline:new Date(now.getTime()+48*3600000).toISOString(),status:"Open",responses:[],history:[{level:c.level,assigned:now.toISOString(),deadline:new Date(now.getTime()+48*3600000).toISOString(),delayed:false}],feedback:null,studentNotifications:[]};
+ d.tickets.push(t);save(d);qSubject.value="";qMessage.value="";qClassification.classList.add("hidden");
+ alert("Query submitted successfully.\n\nTicket: "+t.ticket+"\nAssigned to: "+LEVEL_NAME[t.level]+"\n2-day deadline: "+new Date(t.deadline).toLocaleString());
+ renderStudent();
+}
+function statusClass(s){return s==="Solved"?"solved":s==="Not Solved"?"notsolved":s==="Delayed"?"delayed":s==="Escalated"?"escalated":s==="Closed"?"closed":s==="In Progress"||s==="Waiting"?"progress":"open"}
+function renderStudent(){
+ let d=db(),ts=d.tickets.filter(t=>t.reg===currentUser.reg);
+ let q=myQueries,noti=studentNotifications;
+ if(!ts.length){q.innerHTML='<p class="muted">You have not submitted any queries.</p>';noti.innerHTML='<p class="muted">No notifications.</p>';return}
+ q.innerHTML=ts.map(t=>`<div class="card" style="box-shadow:none;border:1px solid var(--border)">
+ <div style="display:flex;justify-content:space-between;gap:10px"><b>${t.ticket}</b><span class="status ${statusClass(t.status)}">${t.status}</span></div>
+ <h3>${t.subject}</h3><p>${t.message}</p>
+ <p><b>Category:</b> ${t.category}<br><b>Current Office:</b> ${LEVEL_NAME[t.level]}<br><b>2-day deadline:</b> ${new Date(t.deadline).toLocaleString()}</p>
+ ${t.responses.map(r=>`<div class="message office"><b>Message from ${LEVEL_NAME[r.level]}</b><br>${r.text}<br><small>${new Date(r.date).toLocaleString()}</small></div>`).join("")}
+ ${t.studentNotifications.map(n=>`<div class="message system"><b>System Notification</b><br>${n.text}<br><small>${new Date(n.date).toLocaleString()}</small></div>`).join("")}
+ ${t.status==="Solved"&&!t.feedback?`<div class="notice"><b>Was your problem solved?</b><br><select id="rate-${t.id}" style="margin-top:7px"><option value="5">Yes — completely solved</option><option value="4">Mostly solved</option><option value="2">No — not solved</option><option value="1">No — problem remains</option></select><button class="btn green sm" onclick="feedback(${t.id})" style="margin-left:6px">Send Feedback</button></div>`:""}
+ ${t.feedback?`<div class="success">Feedback submitted: ${t.feedback}/5</div>`:""}
+ </div>`).join("");
+ noti.innerHTML=ts.flatMap(t=>t.studentNotifications.map(n=>`<div class="message system"><b>${t.ticket}</b><br>${n.text}</div>`)).join("")||'<p class="muted">No notifications.</p>';
+}
+function feedback(id){
+ let d=db(),t=d.tickets.find(x=>x.id===id),rating=+document.getElementById("rate-"+id).value;t.feedback=rating;
+ if(rating<3){t.status="Not Solved";t.studentNotifications.push({date:new Date().toISOString(),text:"You reported that the problem was not solved. The administration has reopened the case for follow-up."})}
+ save(d);renderStudent();alert("Feedback sent.");
+}
+
+function adminLogin(){
+ if(aUser.value==="admin"&&aPass.value==="admin123"){hideAll();document.getElementById("adminPortal").classList.remove("hidden");renderAdmin()}
+ else alert("Incorrect admin account. Demo: admin / admin123");
+}
+function runEscalations(){
+ let d=db(),changed=0,now=new Date();
+ d.tickets.forEach(t=>{
+   if(["Solved","Closed"].includes(t.status))return;
+   let active=t.history[t.history.length-1];
+   if(now>new Date(active.deadline)&&!active.delayed){
+     active.delayed=true;
+     let next=NEXT[active.level];
+     t.studentNotifications.push({date:now.toISOString(),text:`Your query was not resolved by ${LEVEL_NAME[active.level]} within 2 days. The system has notified you and escalated the query.`});
+     t.responses.push({level:active.level,date:now.toISOString(),text:`The 2-day response deadline was reached without resolution. The case is being escalated to the next university level.`});
+     if(next){
+       let deadline=new Date(now.getTime()+48*3600000).toISOString();
+       t.level=next;t.status="Escalated";t.deadline=deadline;t.history.push({level:next,assigned:now.toISOString(),deadline,delayed:false});t.studentNotifications.push({date:now.toISOString(),text:`Your query has now been sent to ${LEVEL_NAME[next]} for further action. A new 2-day response period has started.`});changed++;
+     }else{t.status="Delayed";changed++}
+   }
+ });
+ save(d);renderAdmin();if(changed)alert(changed+" query/query(ies) were escalated or marked delayed.");
+}
+function simulateTwoDays(){
+ let d=db(),count=0;d.tickets.forEach(t=>{if(!["Solved","Closed"].includes(t.status)){t.deadline=new Date(Date.now()-1000).toISOString();t.history[t.history.length-1].deadline=t.deadline;count++}});save(d);runEscalations();
+}
+function renderAdmin(){
+ runEscalationsNoAlert();
+ let d=db(),ts=d.tickets;
+ stTotal.textContent=ts.length;stSolved.textContent=ts.filter(t=>t.status==="Solved").length;stNot.textContent=ts.filter(t=>t.status==="Not Solved").length;stDelay.textContent=ts.filter(t=>isDelayed(t)).length;stEsc.textContent=ts.filter(t=>t.history.length>1).length;stOpen.textContent=ts.filter(t=>["Open","In Progress","Waiting","Escalated"].includes(t.status)).length;
+ officePerformance.innerHTML=LEVELS.map(level=>{
+   let received=ts.filter(t=>t.history.some(h=>h.level===level)).length;
+   let solved=ts.filter(t=>t.solvedBy===level).length,not=ts.filter(t=>t.notSolvedBy===level).length;
+   let delayed=ts.filter(t=>t.history.some(h=>h.level===level&&h.delayed)).length;
+   let escalated=ts.filter(t=>t.history.some(h=>h.level===level&&h.delayed&&NEXT[level])).length;
+   let pct=received?Math.round(solved/received*100):0;
+   return `<tr><td><b>${level}</b><br><small>${LEVEL_NAME[level]}</small></td><td>${received}</td><td>${solved}</td><td>${not}</td><td>${delayed}</td><td>${escalated}</td><td>${pct}%</td></tr>`
+ }).join("");
+ let cats={};ts.forEach(t=>cats[t.category]=(cats[t.category]||0)+1);
+ categoryPerformance.innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="kpi" style="display:flex;justify-content:space-between;background:#f7f9fc;padding:12px;margin:7px 0;border-radius:9px"><span>${c}</span><b>${n}</b></div>`).join("")||"<p class='muted'>No queries yet.</p>";
+ renderAdminTable();
+}
+function isDelayed(t){return !["Solved","Closed"].includes(t.status)&&new Date()>new Date(t.deadline)}
+function runEscalationsNoAlert(){
+ let d=db(),now=new Date();
+ d.tickets.forEach(t=>{
+  if(["Solved","Closed"].includes(t.status))return;
+  let a=t.history[t.history.length-1];if(now>new Date(a.deadline)&&!a.delayed){
+   a.delayed=true;let next=NEXT[a.level];t.studentNotifications.push({date:now.toISOString(),text:`Your query was not resolved by ${LEVEL_NAME[a.level]} within 2 days and has been escalated.`});
+   if(next){let dl=new Date(now.getTime()+48*3600000).toISOString();t.level=next;t.status="Escalated";t.deadline=dl;t.history.push({level:next,assigned:now.toISOString(),deadline:dl,delayed:false});t.studentNotifications.push({date:now.toISOString(),text:`Your query has been forwarded to ${LEVEL_NAME[next]}.`})}else t.status="Delayed";
+  }
+ });save(d)
+}
+function setFilter(f){currentFilter=f;document.querySelectorAll("#filterTabs button").forEach(b=>b.classList.remove("active"));[...document.querySelectorAll("#filterTabs button")].find(b=>b.textContent===f)?.classList.add("active");renderAdminTable()}
+function renderAdminTable(){
+ let d=db(),ts=d.tickets;
+ let rows=ts.filter(t=>currentFilter==="All"||currentFilter===t.status||(currentFilter==="Delayed"&&isDelayed(t))||(currentFilter==="Escalated"&&t.history.length>1));
+ adminTable.innerHTML=rows.map(t=>`<tr><td><b>${t.ticket}</b></td><td>${studentNameFor(t.reg)}<br><small>${t.reg}</small></td><td>${t.subject}<br><small>${t.message.slice(0,80)}${t.message.length>80?"...":""}</small></td><td>${t.category}</td><td>${LEVEL_NAME[t.level]}</td><td>${new Date(t.deadline).toLocaleString()}</td><td><span class="status ${statusClass(t.status)}">${t.status}</span></td><td><button class="btn sm" onclick="manageTicket(${t.id})">Manage</button></td></tr>`).join("")||"<tr><td colspan='8'>No queries found.</td></tr>";
+}
+function studentNameFor(reg){let s=db().students.find(x=>x.reg===reg);return s?s.name:"Unknown"}
+function manageTicket(id){
+ let d=db(),t=d.tickets.find(x=>x.id===id),box=manageBox;box.classList.remove("hidden");
+ let history=t.history.map(h=>`<div class="event"><b>${LEVEL_NAME[h.level]} ${h.delayed?"— DELAYED":""}</b><small>Assigned: ${new Date(h.assigned).toLocaleString()} · Deadline: ${new Date(h.deadline).toLocaleString()}</small></div>`).join("");
+ box.innerHTML=`<h2>${t.ticket}</h2><p><b>Student:</b> ${studentNameFor(t.reg)} · <b>Reg No:</b> ${t.reg}</p><p><b>Department:</b> ${db().students.find(x=>x.reg===t.reg)?.department||""} · <b>Program:</b> ${db().students.find(x=>x.reg===t.reg)?.program||""} · <b>Year:</b> ${db().students.find(x=>x.reg===t.reg)?.year||""} · <b>Email:</b> ${db().students.find(x=>x.reg===t.reg)?.email||""}</p><p><b>Problem:</b> ${t.message}</p><p><b>Category:</b> ${t.category} · <b>Current Office:</b> ${LEVEL_NAME[t.level]}</p><h3>Routing History</h3><div class="timeline">${history}</div><h3>Office Action</h3><div class="fields"><div class="field"><label>Response to Student</label><textarea id="adminMsg"></textarea></div><div class="field"><label>Action</label><select id="adminAction"><option value="Solved">Solve Problem</option><option value="Not Solved">Mark Not Solved</option><option value="In Progress">Keep In Progress</option><option value="Waiting">Waiting for Student</option><option value="Escalate">Send to Next Office</option></select><label>Office Handling This Action</label><select id="actionOffice">${LEVELS.map(l=>`<option value="${l}" ${l===t.level?"selected":""}>${LEVEL_NAME[l]}</option>`).join("")}</select></div></div><button class="btn green" onclick="saveAction(${id})" style="margin-top:10px">Send Message & Update</button><h3 style="margin-top:22px">All Messages</h3>${t.responses.map(r=>`<div class="message office"><b>${LEVEL_NAME[r.level]}</b><br>${r.text}<br><small>${new Date(r.date).toLocaleString()}</small></div>`).join("")||"<p class='muted'>No messages yet.</p>"}`;
+ box.scrollIntoView({behavior:"smooth"});
+}
+function saveAction(id){
+ let d=db(),t=d.tickets.find(x=>x.id===id),msg=adminMsg.value.trim(),action=adminAction.value,office=actionOffice.value,now=new Date();
+ if(msg)t.responses.push({level:office,date:now.toISOString(),text:msg});
+ if(action==="Solved"){t.status="Solved";t.solvedBy=office;t.studentNotifications.push({date:now.toISOString(),text:`Your query has been marked solved by ${LEVEL_NAME[office]}. Please review the response and provide feedback.`})}
+ else if(action==="Not Solved"){t.status="Not Solved";t.notSolvedBy=office;t.studentNotifications.push({date:now.toISOString(),text:`Your query has not been solved by ${LEVEL_NAME[office]}. It remains under administrative follow-up.`})}
+ else if(action==="Escalate"){
+   let next=NEXT[office];
+   if(!next){alert("DVC is the final level. It cannot be escalated further.");return}
+   let dl=new Date(now.getTime()+48*3600000).toISOString();t.level=next;t.status="Escalated";t.deadline=dl;t.history.push({level:next,assigned:now.toISOString(),deadline:dl,delayed:false});t.studentNotifications.push({date:now.toISOString(),text:`Your query has been forwarded from ${LEVEL_NAME[office]} to ${LEVEL_NAME[next]}. A new 2-day response period has started.`})
+ }else{t.status=action}
+ save(d);alert("Update saved. The student will see the message in their Student Account.");renderAdmin();manageTicket(id)
+}
+setInterval(()=>{if(!document.getElementById("adminPortal").classList.contains("hidden"))renderAdmin()},60000);
+showStudentLogin();
+</script>
+</body>
+</html>
